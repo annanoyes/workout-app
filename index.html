@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Workout Log</title>
+
+<!-- PWA / iOS home screen setup -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4F46E5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Workout Log">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <h1>Workout Log</h1>
+  </header>
+
+  <main class="app-main">
+
+    <section id="view-home" class="view active" aria-label="Home">
+      <div class="card-grid" id="card-grid"></div>
+    </section>
+
+    <section id="view-add" class="view" aria-label="Add workout">
+      <form class="add-form" id="add-form">
+        <label class="field">
+          <span class="field-label">Link</span>
+          <input type="url" id="link-input" name="link" placeholder="Paste a video or article link" required>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Note <em>(optional)</em></span>
+          <textarea id="note-input" name="note" rows="4" placeholder="Add a note about this workout…"></textarea>
+        </label>
+
+        <button type="submit" class="btn-primary">Save Workout</button>
+      </form>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="home" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 11.5 12 4l9 7.5"/>
+        <path d="M5.5 10v9a1 1 0 0 0 1 1H9a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h2.5a1 1 0 0 0 1-1v-9"/>
+      </svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" data-view="add" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8v8M8 12h8"/>
+      </svg>
+      <span>Add</span>
+    </button>
+  </nav>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
